@@ -95,18 +95,13 @@ The dashboard will automatically run the full pipeline on first load (T-Learner,
 
 ## Methodology
 
-### Dataset: Hillstrom Email Marketing
+### Dataset: Criteo Uplift v2.1 (14 Million Rows)
 
-The **Kevin Hillstrom MineThatData E-Mail Analytics Challenge** dataset contains ~65,000 customers from a real multichannel retailer randomized experiment:
-- **Treatment**: Received men's email, women's email, or no email
-- **Features**: Recency, purchase history, gender indicators, channel, zip code
-- **Outcome**: Conversion (visited site / made a purchase) within 2 weeks
-
-### Synthetic Data Fallback
-
-If the dataset download fails, a synthetic dataset is generated with **known ground truth**:
-- Heterogeneous treatment effects built in per quadrant
-- True segment labels stored for validation
+The project leverages the **Criteo Uplift v2.1 dataset**, one of the largest publicly available datasets for causal inference, constructed from a real-world A/B test run by global ad-tech leader Criteo.
+- **Scale**: 14 million customer rows (processed 80% sample: 11.2 million rows).
+- **Treatment**: Randomized assignment to receive targeted digital ads (85% treatment, 15% control).
+- **Features**: 12 anonymized, high-dimensional user features (`f0` to `f11`).
+- **Outcome**: Conversion (`visit` or `conversion`); this pipeline targets the `visit` event which provides a stronger signal (4.7% base rate vs 0.3%).
 
 ### Model 1: T-Learner (Two-Model)
 
