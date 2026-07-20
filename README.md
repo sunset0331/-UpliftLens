@@ -1,4 +1,4 @@
-# 🔬 UpliftLens — Causal Uplift Modeling for Marketing Campaigns
+#  UpliftLens — Causal Uplift Modeling for Marketing Campaigns
 
 > **"Which customers' behavior will actually change because of your campaign — not just those who would have converted anyway?"**
 
@@ -6,7 +6,7 @@ UpliftLens answers this question using **causal uplift modeling**, an advanced t
 
 ---
 
-## 🧠 What Is Causal Uplift Modeling?
+## What Is Causal Uplift Modeling?
 
 Most marketing ML predicts **who will convert**. That's a response model — it predicts P(conversion | customer). But the highest-probability converters are often **Sure Things**: they would have bought regardless of your email. Targeting them wastes budget.
 
@@ -22,16 +22,16 @@ This is the **Individual Treatment Effect (ITE)**, also called the **CATE** (Con
 
 | Segment | Effect of Treatment | Action |
 |---|---|---|
-| ✅ **Persuadables** | Converts only if treated | **Target** — highest ROI |
-| 💙 **Sure Things** | Converts regardless | Optional — wastes budget |
-| ⬜ **Lost Causes** | Never converts | Skip |
-| 🔴 **Sleeping Dogs** | Converts less if treated | **Avoid** — you hurt them |
+| **Persuadables** | Converts only if treated | **Target** — highest ROI |
+| **Sure Things** | Converts regardless | Optional — wastes budget |
+| **Lost Causes** | Never converts | Skip |
+| **Sleeping Dogs** | Converts less if treated | **Avoid** — you hurt them |
 
 A naive response model misses this heterogeneity entirely. It mixes Persuadables with Sure Things at the top, wastes budget, and fails to avoid Sleeping Dogs.
 
 ---
 
-## 🏗️ Repository Structure
+## Repository Structure
 
 ```
 upliftlens/
@@ -65,7 +65,7 @@ upliftlens/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Install dependencies
 
@@ -93,7 +93,7 @@ The dashboard will automatically run the full pipeline on first load (T-Learner,
 
 ---
 
-## 📐 Methodology
+## Methodology
 
 ### Dataset: Hillstrom Email Marketing
 
@@ -137,7 +137,7 @@ Uses `causalml`'s `UpliftRandomForestClassifier` which optimizes tree splits on 
 
 ---
 
-## 📊 Evaluation Metrics
+## Evaluation Metrics
 
 Standard classification metrics (accuracy, F1) are **meaningless** for uplift modeling — you never observe the counterfactual outcome for any individual. We use uplift-specific metrics:
 
@@ -155,7 +155,7 @@ For each top-k%, compute the observed ATE within that subgroup. Plot vs. k. Area
 
 ---
 
-## 📈 Results (Sample — fill in after running)
+## Results (Sample — fill in after running)
 
 <p align="center">
   <img src="outputs/charts/qini_coefficients.png" width="48%" />
@@ -185,20 +185,20 @@ For each top-k%, compute the observed ATE within that subgroup. Plot vs. k. Area
 
 > "By targeting only the top **3%** of customers ranked by predicted uplift, we captured **46.4%** of total incremental conversions while spending only **3%** of the budget needed to contact everyone — a **97% spend reduction** vs. naive targeting, with ROI improving from −89% to +69%."
 
-### 💡 Key Business Insights
+### Key Business Insights
 1. **The "Do Not Disturb" reality**: In real-world digital advertising (like this 11M+ Criteo dataset), "Sleeping Dogs" (people who react negatively to ads) are incredibly rare (<0.1%). Digital ads mostly suffer from being ignored, not from causing active churn.
 2. **The "Sure Thing" budget drain**: Exactly 50% of the customer base are "Sure Things" — people who will visit the website whether you show them an ad or not. The naive response model targets them heavily because they have a high overall conversion probability, completely wasting marketing budget.
 3. **Extreme sparsity requires extreme precision**: The baseline effect of the ad was tiny (only a +1.03% lift on average). However, by isolating the exact 3% of users who are highly persuadable, the model acts as a scalpel, saving 97% of the budget while retaining almost half of the total campaign value.
 
 ---
 
-## 🎯 Resume Bullet (fill in real numbers)
+## Resume Bullet (fill in real numbers)
 
 > "Built a causal uplift modeling system (T-Learner / X-Learner using LightGBM) on 11.2 million rows from the Criteo Uplift dataset to identify customers whose behavior is actually changed by treatment; achieved AUUC of **0.0206** (T-Learner), estimated **97% improvement** in campaign spend efficiency vs. naive response-model targeting, turning a −89% ROI campaign into a profitable +69% ROI campaign."
 
 ---
 
-## 📚 References
+## References
 
 - Künzel, S.R., et al. (2019). [Metalearners for estimating heterogeneous treatment effects using machine learning](https://arxiv.org/abs/1706.03461). *PNAS*.
 - Radcliffe, N.J. (2007). [Using control groups to target on predicted lift](https://www.stochasticsolutions.com/pdf/sig-based-up-modeling.pdf). *DMA Analytics*.
@@ -207,6 +207,6 @@ For each top-k%, compute the observed ATE within that subgroup. Plot vs. k. Area
 
 ---
 
-## 📄 License
+## License
 
 MIT License — see [LICENSE](LICENSE).
