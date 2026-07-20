@@ -185,6 +185,11 @@ For each top-k%, compute the observed ATE within that subgroup. Plot vs. k. Area
 
 > "By targeting only the top **3%** of customers ranked by predicted uplift, we captured **46.4%** of total incremental conversions while spending only **3%** of the budget needed to contact everyone — a **97% spend reduction** vs. naive targeting, with ROI improving from −89% to +69%."
 
+### 💡 Key Business Insights
+1. **The "Do Not Disturb" reality**: In real-world digital advertising (like this 11M+ Criteo dataset), "Sleeping Dogs" (people who react negatively to ads) are incredibly rare (<0.1%). Digital ads mostly suffer from being ignored, not from causing active churn.
+2. **The "Sure Thing" budget drain**: Exactly 50% of the customer base are "Sure Things" — people who will visit the website whether you show them an ad or not. The naive response model targets them heavily because they have a high overall conversion probability, completely wasting marketing budget.
+3. **Extreme sparsity requires extreme precision**: The baseline effect of the ad was tiny (only a +1.03% lift on average). However, by isolating the exact 3% of users who are highly persuadable, the model acts as a scalpel, saving 97% of the budget while retaining almost half of the total campaign value.
+
 ---
 
 ## 🎯 Resume Bullet (fill in real numbers)
