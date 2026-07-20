@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+venv/
+env/
+ENV/
+
+# Data (raw can be large)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.gz
+
+# Outputs (charts and metrics are tracked for Github, but ignore raw data dumps)
+outputs/charts/*.csv
+outputs/charts/*.html
+data/processed/*.csv
+
+# Models
+outputs/models/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml

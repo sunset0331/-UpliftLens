@@ -1,0 +1,30 @@
+{
+  "dataset": "criteo",
+  "n_samples": 11183673,
+  "treatment_rate": 0.8500929882338298,
+  "conversion_rate": 0.0470220293458151,
+  "naive_ate": 0.010287012196315053,
+  "qini_coefficients": {
+    "T-Learner": 56551.351753257215,
+    "X-Learner": 41879.1128206883,
+    "Naive Response": 41860.95695593704
+  },
+  "auuc_scores": {
+    "T-Learner": 0.02063467191141604,
+    "X-Learner": 0.018968231102818436,
+    "Naive Response": 0.01447725186033488
+  },
+  "global_ate": 0.010287012196315053,
+  "segment_counts": {
+    "Persuadable": 5590093,
+    "Sure Thing": 5592812,
+    "Lost Cause": 753,
+    "Sleeping Dog": 15
+  },
+  "segment_pct": {
+    "Persuadable": 49.984410309564666,
+    "Sure Thing": 50.008722536862436,
+    "Lost Cause": 0.006733029479670946,
+    "Sleeping Dog": 0.00013412409322053676
+  }
+}
