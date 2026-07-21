@@ -73,7 +73,7 @@ def assign_segments(
     sleeping_dog_mask = uplift < uplift_threshold
 
     if baseline_prob is not None:
-        bt = baseline_threshold if baseline_threshold is not None else float(np.median(baseline_prob))
+        bt = baseline_threshold if baseline_threshold is not None else float(np.mean(baseline_prob))
         high_baseline = baseline_prob >= bt
     else:
         high_baseline = np.zeros(n, dtype=bool)

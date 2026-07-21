@@ -16,15 +16,15 @@
   },
   "global_ate": 0.010287012196315053,
   "segment_counts": {
-    "Persuadable": 5590093,
-    "Sure Thing": 5592812,
-    "Lost Cause": 753,
-    "Sleeping Dog": 15
+    "Persuadable": 3055335,
+    "Sure Thing": 523123,
+    "Lost Cause": 7602459,
+    "Sleeping Dog": 2756
   },
   "segment_pct": {
-    "Persuadable": 49.984410309564666,
-    "Sure Thing": 50.008722536862436,
-    "Lost Cause": 0.006733029479670946,
-    "Sleeping Dog": 0.00013412409322053676
+    "Persuadable": 27.319602423997914,
+    "Sure Thing": 4.67755986785379,
+    "Lost Cause": 67.97819464142057,
+    "Sleeping Dog": 0.024643066727719955
   }
 }

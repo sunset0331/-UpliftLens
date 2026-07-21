@@ -210,8 +210,32 @@ def main():
     from src.models.segment import assign_segments, segment_statistics
 
     baseline_prob = t_model.predict_proba_control(df)
-    segments = assign_segments(x_uplift, baseline_prob=baseline_prob)
-    df["predicted_uplift"] = x_uplift
+    
+    log.info("\n--- DEBUG: Segmentation Distributions ---")
+    base_rate = y.mean()
+    global_ate = y[t == 1].mean() - y[t == 0].mean()
+    log.info(f"Actual global conversion rate: {base_rate:.4f} | True ATE: {global_ate:.4f}")
+    
+    # 1. Calibrate Baseline Threshold using percentiles
+    # If 4.7% of people convert, only the top 4.7% of mu0 scores should be "High Baseline"
+    calibrated_baseline_threshold = np.percentile(baseline_prob, 100 - (base_rate * 100))
+    
+    # 2. Calibrate Uplift Scores (mean shift)
+    # scale_pos_weight artificially inflates absolute uplift to mean=0.12. 
+    # We shift it down so its mean matches the true ATE (0.0103).
+    calibrated_uplift = x_uplift - x_uplift.mean() + global_ate
+    
+    log.info(f"Calibrated baseline threshold (Top {base_rate*100:.1f}%): {calibrated_baseline_threshold:.4f}")
+    log.info(f"Customers with calibrated_uplift > 0: {(calibrated_uplift > 0).mean() * 100:.2f}%")
+    log.info("---------------------------------------")
+
+    # Pass calibrated values for segment assignment
+    segments = assign_segments(
+        calibrated_uplift, 
+        baseline_prob=baseline_prob, 
+        baseline_threshold=calibrated_baseline_threshold
+    )
+    df["predicted_uplift"] = x_uplift  # Keep raw scores for ranking / business impact
     df["baseline_prob"] = baseline_prob
     df["segment"] = segments
     seg_stats = segment_statistics(df, segments, uplift_col="predicted_uplift")
